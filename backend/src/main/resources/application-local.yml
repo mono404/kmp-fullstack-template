@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/app}
+    username: ${DB_USERNAME:app}
+    password: ${DB_PASSWORD:app}
+    driver-class-name: org.postgresql.Driver
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.app: DEBUG
+    org.springframework.security: DEBUG
+    org.jetbrains.exposed: DEBUG
+
+app:
+  security:
+    jwt:
+      issuer: ${JWT_ISSUER:app-template-local}
+      secret: ${JWT_SECRET:local-development-secret-do-not-use-in-production}

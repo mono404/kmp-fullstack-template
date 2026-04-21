@@ -1,0 +1,33 @@
+name: PR Scope Guard
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed files
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}"...HEAD > changed_files.txt
+          cat changed_files.txt
+
+      - name: Validate PR scope and title prefix
+        run: |
+          python .github/scripts/pr_scope_guard.py \
+            --title "${{ github.event.pull_request.title }}" \
+            --files changed_files.txt

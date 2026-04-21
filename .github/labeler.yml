@@ -1,0 +1,48 @@
+"[FE]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app-kmp/**"
+          - "androidApp/**"
+          - "iosApp/**"
+
+"[BE]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "backend/**"
+
+"[ADMIN]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "admin/**"
+
+"[WEB]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "web/**"
+
+"[SHARED]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "shared/**"
+
+"[INFRA]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "terraform/**"
+          - ".github/**"
+
+"[DOCS]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "README.md"
+          - "**/README.md"
+          - "HELP.md"
+
+"[CHORE]":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "gradle/**"
+          - "build.gradle.kts"
+          - "settings.gradle.kts"
+          - "gradle.properties"
+          - ".gitignore"
